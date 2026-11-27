@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EHM Colour Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600&display=swap">
 <style>
 :root{--bg:#f2f3f5;--panel:#fff;--ink:#1d2127;--mute:#5f6772;--line:#d5d9df;--field:#f7f8fa;--accent:#0c55d3;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -24,8 +25,8 @@ select,input[type=text]{width:100%;height:34px;background:var(--field);color:var
 .row input[type=color]{height:34px;width:36px;padding:0;border:1px solid var(--line);background:none;cursor:pointer}
 .row .hex{font:12px ui-monospace,Consolas,monospace;color:var(--mute);text-align:right}
 .stage{display:flex;justify-content:center;padding:18px;background:var(--field);border:1px solid var(--line);border-radius:3px}
-.logo{width:min(100%,420px);aspect-ratio:3/1;display:flex;flex-direction:column;overflow:hidden}
-.logo .bar{height:7%;flex:none}
+.logo{width:min(100%,440px);aspect-ratio:5.6/1;display:flex;flex-direction:column;overflow:hidden}
+.logo .bar{height:5.6%;flex:none}
 .logo .name{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
 .logo svg{width:100%;height:100%}
 .minis{display:flex;gap:12px;margin-top:12px;align-items:center;flex-wrap:wrap}
@@ -106,7 +107,7 @@ function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function logoHTML(txt,s){
   var fg=hexOf(s.fg),bg=hexOf(s.bg),tr=hexOf(s.tr);
-  return '<div class="bar" style="background:'+tr+'"></div><div class="name" style="background:'+bg+'"><svg viewBox="0 0 300 80" preserveAspectRatio="xMidYMid meet"><text x="150" y="40" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,Impact,Arial,sans-serif" font-weight="900" font-size="52" fill="'+fg+'" stroke="'+tr+'" stroke-width="3" paint-order="stroke" textLength="'+Math.min(280,Math.max(60,txt.length*30))+'" lengthAdjust="spacingAndGlyphs">'+esc(txt)+'</text></svg></div>';
+  return '<div class="bar" style="background:'+tr+'"></div><div class="name" style="background:'+bg+'"><svg viewBox="0 0 296 50" preserveAspectRatio="xMidYMid meet"><text x="148" y="39" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="600" font-size="46" fill="'+fg+'" stroke="'+tr+'" stroke-width="4" stroke-linejoin="round" paint-order="stroke" '+(txt.length>9?'textLength="270" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(txt)+'</text></svg></div>';
 }
 function render(){
   var t=$("team").value||" ";
