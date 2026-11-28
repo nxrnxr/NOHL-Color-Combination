@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EHM Colour Lab</title>
+<title>EHM Color Lab</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600&display=swap">
 <style>
 :root{--bg:#f2f3f5;--panel:#fff;--ink:#1d2127;--mute:#5f6772;--line:#d5d9df;--field:#f7f8fa;--accent:#0c55d3;
@@ -20,7 +20,7 @@ h1{font-size:17px;margin:0 0 8px;font-weight:600}
 .panel h2{font-size:12px;font-weight:600;margin:0 0 6px;color:var(--mute)}
 .pv{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .stage{display:flex;justify-content:center;padding:10px;background:var(--field);border:1px solid var(--line);border-radius:3px}
-.logo{width:min(100%,620px);aspect-ratio:5.6/1;display:flex;flex-direction:column;overflow:hidden}
+.logo{width:100%;aspect-ratio:5.6/1;display:flex;flex-direction:column;overflow:hidden}
 .logo .bar{height:5.6%;flex:none}
 .logo .name{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
 .logo svg{width:100%;height:100%}
@@ -58,7 +58,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </head>
 <body>
 <main>
-<h1>EHM colour lab</h1>
+<h1>EHM color lab</h1>
 
 <div class="panel pv">
   <div class="stage"><div class="logo" id="logo"></div></div>
@@ -83,7 +83,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <div class="targets actions" id="targets"></div>
   <div class="cols"><div class="sp"></div><div class="hd" id="cols"></div></div>
   <div id="grid"></div>
-  <p class="note" id="hovername">Pick a slot, then click a swatch. The outlined swatch in each row is the base colour.</p>
+  <p class="note" id="hovername">Pick a slot, then click a swatch. The outlined swatch in each row is the base color.</p>
 </div>
 
 <div class="panel">
@@ -109,7 +109,7 @@ function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function logoHTML(txt,s){
   var fg=hexOf(s.fg),bg=hexOf(s.bg),tr=hexOf(s.tr);
-  return '<div class="bar" style="background:'+tr+'"></div><div class="name" style="background:'+bg+'"><svg viewBox="0 0 296 50" preserveAspectRatio="xMidYMid meet"><text x="148" y="36" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="600" font-size="30" fill="'+fg+'" stroke="'+tr+'" stroke-width="4" stroke-linejoin="round" paint-order="stroke" '+(txt.length>15?'textLength="270" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(txt)+'</text></svg></div>';
+  return '<div class="bar" style="background:'+tr+'"></div><div class="name" style="background:'+bg+'"><svg viewBox="0 0 296 50" preserveAspectRatio="xMidYMid meet"><text x="148" y="33" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="600" font-size="22" fill="'+fg+'" stroke="'+tr+'" stroke-width="4" stroke-linejoin="round" paint-order="stroke" '+(txt.length>20?'textLength="270" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(txt)+'</text></svg></div>';
 }
 function label(v){return v.charAt(0)==="#"?v:v}
 function render(){
