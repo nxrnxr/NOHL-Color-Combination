@@ -14,7 +14,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
-main{max-width:760px;margin:0 auto;padding:12px 12px 28px}
+main{max-width:960px;margin:0 auto;padding:12px 12px 28px}
 h1{font-size:17px;margin:0 0 8px;font-weight:600}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin-bottom:10px}
 .panel h2{font-size:12px;font-weight:600;margin:0 0 6px;color:var(--mute)}
@@ -73,6 +73,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <div class="actions">
     <button id="shuffle">Shuffle</button>
     <button id="swap-fb">Swap foreground and background</button>
+    <button id="swap-bt">Swap background and trim</button>
     <button id="swap-ft">Swap foreground and trim</button>
     <button id="save">Save combo</button>
   </div>
@@ -150,6 +151,7 @@ $("shuffle").onclick=function(){
   render();
 };
 $("swap-fb").onclick=function(){var t=state.fg;state.fg=state.bg;state.bg=t;render()};
+$("swap-bt").onclick=function(){var t=state.bg;state.bg=state.tr;state.tr=t;render()};
 $("swap-ft").onclick=function(){var t=state.fg;state.fg=state.tr;state.tr=t;render()};
 $("save").onclick=function(){savedList.push(Object.assign({},state));renderSaved()};
 $("saved").addEventListener("click",function(e){
