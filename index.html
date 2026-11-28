@@ -12,57 +12,64 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#2b2b2b;--panel:#3a3a3a;--ink:#e8e8e8;--mute:#a4a4a4;--line:#555;--field:#2f2f2f;--accent:#5b9bff}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 40px}
-h1{font-size:20px;margin:0 0 4px;font-weight:600}
-p.sub{margin:0 0 20px;color:var(--mute)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 16px 14px;margin-bottom:16px}
-.panel h2{font-size:13px;font-weight:600;margin:10px 0 6px;color:var(--mute)}
-.row{display:grid;grid-template-columns:90px 1fr 64px 36px;gap:10px;align-items:center;padding:6px 0}
-.row label{font-size:14px}
-select,input[type=text]{width:100%;height:34px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:0 8px;font:inherit}
-.sw{height:34px;width:100%;border:1px solid var(--line);border-radius:2px}
-.row input[type=color]{height:34px;width:36px;padding:0;border:1px solid var(--line);background:none;cursor:pointer}
-.row .hex{font:12px ui-monospace,Consolas,monospace;color:var(--mute);text-align:right}
-.stage{display:flex;justify-content:center;padding:18px;background:var(--field);border:1px solid var(--line);border-radius:3px}
-.logo{width:min(100%,440px);aspect-ratio:5.6/1;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+main{max-width:760px;margin:0 auto;padding:12px 12px 28px}
+h1{font-size:17px;margin:0 0 8px;font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin-bottom:10px}
+.panel h2{font-size:12px;font-weight:600;margin:0 0 6px;color:var(--mute)}
+.pv{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.stage{display:flex;justify-content:center;padding:10px;background:var(--field);border:1px solid var(--line);border-radius:3px}
+.logo{width:min(100%,620px);aspect-ratio:5.6/1;display:flex;flex-direction:column;overflow:hidden}
 .logo .bar{height:5.6%;flex:none}
 .logo .name{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
 .logo svg{width:100%;height:100%}
-.minis{display:flex;gap:12px;margin-top:12px;align-items:center;flex-wrap:wrap}
-.mini{width:120px;height:40px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
-.mini .bar{height:7%}.mini .name{flex:1}.mini svg{width:100%;height:100%}
-.note{font-size:12px;color:var(--mute)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-button{height:34px;padding:0 14px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:3px;font:inherit;cursor:pointer}
+.mini{width:84px;height:28px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);flex:none}
+.mini .bar{height:5.6%}.mini .name{flex:1}.mini svg{width:100%;height:100%}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0}
+.row{display:grid;grid-template-columns:84px 56px 1fr;gap:10px;align-items:center;padding:3px 0}
+.row label{font-size:13px}
+select,input[type=text]{width:100%;height:30px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:0 8px;font:inherit}
+.row input[type=color]{height:30px;width:56px;padding:0;border:1px solid var(--line);background:none;cursor:pointer}
+.row .hex{font:13px ui-monospace,Consolas,monospace;color:var(--ink);white-space:nowrap}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+button{height:30px;padding:0 12px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:3px;font:inherit;cursor:pointer}
 button:hover{border-color:var(--accent)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.name-in{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;padding:6px 0}
-.saved{display:grid;gap:6px;margin-top:8px}
+.name-in{display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:center;padding:3px 0}
+.saved{display:grid;gap:6px;margin-top:6px}
 .saved div{display:flex;align-items:center;gap:10px;font-size:13px}
-.saved .mini{width:84px;height:28px;flex:none}
 .saved button{height:26px;padding:0 8px;font-size:12px;margin-left:auto}
-.filter{margin:4px 0 8px}
-.targets{margin:2px 0 8px}
+.targets{margin:0 0 6px}
 .targets button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px;max-height:280px;overflow:auto;padding:3px}
-.grid button{height:32px;padding:0;border:1px solid var(--line);border-radius:2px}
-.grid button.on{outline:3px solid var(--accent);outline-offset:1px}
-.grid button[hidden]{display:none}
-@media (max-width:520px){.row{grid-template-columns:70px 1fr 36px}.row .hex{display:none}}
+.fam{display:flex;align-items:center;gap:8px;margin:2px 0}
+.fam .fl{width:92px;flex:none;font-size:12px;line-height:1.15}
+.fam .fl small{display:block;font-size:10px;color:var(--mute)}
+.fam .sws{display:flex;gap:3px;flex:1;padding:2px}
+.fam button{flex:1;max-width:44px;min-width:0;height:26px;padding:0;border:1px solid var(--line);border-radius:2px}
+.fam button[data-b="1"]{border:2px solid var(--ink)}
+.fam button.on{outline:3px solid var(--accent);outline-offset:1px}
+.cols{display:flex;gap:8px}
+.cols .sp{width:92px;flex:none}
+.cols .hd{display:flex;gap:3px;flex:1;padding:0 2px;font-size:10px;color:var(--mute)}
+.cols .hd span{flex:1;max-width:44px;min-width:0;text-align:center;overflow:hidden}
+@media (max-width:520px){.row{grid-template-columns:66px 52px 1fr}.row .hex{font-size:12px}.fam .fl,.cols .sp{width:70px}.stage{padding:8px}}
 </style>
 </head>
 <body>
 <main>
 <h1>EHM colour lab</h1>
-<p class="sub">Try foreground, background and trim combinations before you commit them in the game.</p>
+
+<div class="panel pv">
+  <div class="stage"><div class="logo" id="logo"></div></div>
+  <p class="note">Contrast, foreground on background: <strong id="ratio"></strong></p>
+</div>
 
 <div class="panel">
-  <h2>Colours</h2>
   <div class="name-in"><label for="team">Text</label><input type="text" id="team" value="Eastside" maxlength="24"></div>
-  <div class="row"><label for="sel-fg">Foreground</label><select id="sel-fg"></select><div class="hex" id="hex-fg"></div><input type="color" id="pick-fg" aria-label="Custom foreground"></div>
-  <div class="row"><label for="sel-bg">Background</label><select id="sel-bg"></select><div class="hex" id="hex-bg"></div><input type="color" id="pick-bg" aria-label="Custom background"></div>
-  <div class="row"><label for="sel-tr">Trim</label><select id="sel-tr"></select><div class="hex" id="hex-tr"></div><input type="color" id="pick-tr" aria-label="Custom trim"></div>
+  <div class="row"><label for="pick-fg">Foreground</label><input type="color" id="pick-fg" title="Click to change"><div class="hex" id="hex-fg"></div></div>
+  <div class="row"><label for="pick-bg">Background</label><input type="color" id="pick-bg" title="Click to change"><div class="hex" id="hex-bg"></div></div>
+  <div class="row"><label for="pick-tr">Trim</label><input type="color" id="pick-tr" title="Click to change"><div class="hex" id="hex-tr"></div></div>
   <div class="actions">
     <button id="shuffle">Shuffle</button>
     <button id="swap-fb">Swap foreground and background</button>
@@ -72,17 +79,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </div>
 
 <div class="panel">
-  <h2>Game colours</h2>
   <div class="targets actions" id="targets"></div>
-  <div class="filter"><input type="text" id="filter" placeholder="Filter by name, e.g. blue or NHL" aria-label="Filter colours"></div>
-  <div class="grid" id="grid"></div>
-  <p class="note" id="hovername">Sorted by colour, light to dark within each hue. Pick a slot, then click a swatch.</p>
-</div>
-
-<div class="panel">
-  <h2>Preview</h2>
-  <div class="stage"><div class="logo" id="logo"></div></div>
-  <p class="note">Contrast, foreground on background: <strong id="ratio"></strong></p>
+  <div class="cols"><div class="sp"></div><div class="hd" id="cols"></div></div>
+  <div id="grid"></div>
+  <p class="note" id="hovername">Pick a slot, then click a swatch. The outlined swatch in each row is the base colour.</p>
 </div>
 
 <div class="panel">
@@ -91,32 +91,33 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <p class="note" id="savedNote">Nothing saved yet. Saved combos last until you close the page.</p>
 </div>
 
-<p class="note">Colours and names come from your game’s colour list, so any combo here can be set exactly in EHM. Custom colours have no game equivalent.</p>
+<p class="note">The hex and RGB values beside each slot are what you enter in the game.</p>
 </main>
 
 <script>
-var PALETTE=[["White","#ffffff",[]],["NHL Cool Gray","#cbccce",[]],["Grey 3","#c6c6c6",[]],["NHL Grey","#adafaa",["NHL Silver Flat"]],["NHL Metallic Silver","#9ea2a5",[]],["NHL Dark Grey","#919693",[]],["Grey 1","#808080",[]],["NHL Black","#221e1f",[]],["Black","#000000",[]],["Pink","#ff9595",[]],["Red 1","#e00000",[]],["NHL Red","#ce1126",[]],["NHL Red 3","#af1e2d",[]],["Red 2","#b00000",[]],["Red 3","#901000",[]],["NHL Flyers Orange","#f74902",[]],["NHL Islanders Orange","#dd4f05",[]],["NHL Logo Orange","#f78e1d",[]],["NHL Copper Flat","#b28260",[]],["NHL Gold","#fca311",[]],["Orange 1","#ff7000",[]],["NHL Orange 2","#f96302",[]],["NHL Light Brown","#aa753f",[]],["NHL Metallic Copper","#9a6a4a",[]],["Orange 2","#e08000",[]],["NHL Copper","#bc5e1e",[]],["Brown 2","#a05000",[]],["Brown 1","#804000",[]],["NHL Dark Brown","#723f0a",[]],["NHL Wheat","#e2d6b5",["NHL Light Brown 2","NHL Sand"]],["NHL Yellow 2","#f2b549",[]],["NHL Penguins Yellow","#bcad75",[]],["NHL Yellow","#ffc61e",[]],["NHL Yellow 3","#f9d616",[]],["Gold Nashville","#bda64a",[]],["Gold","#d9b128",[]],["Yellow 2","#ffd000",[]],["Amber","#ffaa00",[]],["NHL Gold 3","#e0aa0f",[]],["NHL Metallic Gold","#89774e",[]],["NHL Ducks Gold","#86704b",[]],["NHL Gold 2","#c6930a",[]],["NHL Gold Flat","#bf910c",[]],["Yellow 1","#fff000",[]],["Yellow 3","#f7f700",[]],["NHL Green 3","#cee007",[]],["Olive","#999903",[]],["Green 4","#80c848",[]],["NHL Green 2","#008751",[]],["Green 1","#008030",[]],["Green 2","#006030",[]],["NHL Dark Green","#024930",[]],["Green 5","#003e30",[]],["Cyan 1","#10a8a8",[]],["Green 3","#008888",[]],["NHL Teal","#006b77",[]],["Green Ducks","#006d63",[]],["NHL Green","#006d66",[]],["Cyan 2","#056161",[]],["NHL Light Blue 2","#51bfe2",[]],["NHL Steel","#8499a5",[]],["NHL Nucks Navy","#002d47",[]],["Blue 5","#60c0ff",[]],["NHL Light Blue","#7796b2",[]],["Blue 4","#0050d0",[]],["NHL Blue 5","#0177cc",[]],["NHL Nucks Blue","#0051ba",[]],["NHL Blue 3","#26547c",[]],["NHL St. Louis Blue","#003893",[]],["Blue Navy Dark","#082f54",[]],["NHL Navy","#002654",["NHL Blue 1"]],["NHL Thrashers Blue","#547ed9",[]],["NHL Rangers Blue","#0038a8",[]],["Blue 3","#0030a0",[]],["Blue 2","#002080",[]],["NHL Bolts Blue","#002569",[]],["Blue 1","#002060",[]],["Grey 2","#707090",[]],["Blue Navy","#394184",[]],["NHL Blue 2","#1e1c77",[]],["NHL Blue 4","#192168",[]],["NHL Purple 2","#35006d",[]],["Purple 4","#ce84ce",[]],["Purple 2","#600060",[]],["Red 4","#df1e7a",[]],["NHL Light Red","#c0004e",[]],["Purple 1","#800040",[]],["NHL Purple","#4f213a",[]],["NHL Red 2","#8c2633",["NHL Phoenix Red"]],["Maroon","#7e2634",[]],["NHL Burgundy","#75263d",[]],["Purple 3","#800020",[]]];
+var WHEEL=[["Red","Primary",["#ffdad7","#feb3ae","#fe8782","#f25e5d","#e32636","#bb0824","#910018","#67030f","#420005"]],["Red-orange","Tertiary",["#fee1d8","#fdc1b0","#ff9f84","#fe7853","#f4511e","#c93901","#992c06","#6f1c01","#470b00"]],["Orange","Secondary",["#feeada","#ffd4b3","#fdbe8b","#fea558","#fb8c00","#c97008","#9c5500","#6f3b04","#462301"]],["Yellow-orange","Tertiary",["#fff1dd","#ffe3b8","#fed492","#fec465","#ffb300","#cd900b","#9e6e00","#714e05","#472f01"]],["Yellow","Primary",["#fffbdc","#fff7b8","#fff293","#ffec67","#ffe600","#cdb90f","#9e8e00","#716607","#474002"]],["Yellow-green","Tertiary",["#e9f9ce","#d7efac","#c6e589","#b5da61","#a4cf2a","#83a716","#638009","#465b01","#2a3900"]],["Green","Secondary",["#d0f0d0","#abdbac","#86c788","#5eb364","#2e9e3e","#0b8026","#026219","#00450e","#002a05"]],["Blue-green","Tertiary",["#ceeeec","#a8dad7","#80c5c2","#55b1ae","#0f9d9a","#0f7d7b","#055f5e","#004342","#002928"]],["Blue","Primary",["#cedffe","#9ebffd","#6e9efa","#437bed","#1456e0","#003fbf","#002e94","#001e6b","#000d48"]],["Blue-violet","Tertiary",["#d4d8fe","#abb0fe","#8689f0","#6660e0","#4b2fcf","#3c17b1","#2c058d","#1d0166","#100042"]],["Violet","Secondary",["#f0d0fb","#d8a8e7","#c080d3","#a756bf","#8e24aa","#75088f","#59026e","#3f004e","#260030"]],["Red-violet","Tertiary",["#ffd3db","#f9a7b8","#e97e98","#d65379","#c2185b","#9d0a47","#790335","#570023","#360013"]],["Neutrals","",["#ffffff","#dfdfdf","#bfbfbf","#9f9f9f","#808080","#606060","#404040","#202020","#000000"]]];
+var STEPN=["Tint 4","Tint 3","Tint 2","Tint 1","Base","Shade 1","Shade 2","Shade 3","Shade 4"];
 var K=["fg","bg","tr"], LABEL={fg:"Foreground",bg:"Background",tr:"Trim"};
-var HEX={},ALIAS={}; PALETTE.forEach(function(p){HEX[p[0]]=p[1];ALIAS[p[0]]=p[2]});
-var state={fg:"Blue 4",bg:"White",tr:"Red 1"}, target="fg", savedList=[];
+var ALLW=[]; WHEEL.forEach(function(w){w[2].forEach(function(h){ALLW.push(h)})});
+var state={fg:"#0050d0",bg:"#ffffff",tr:"#e00000"}, target="fg", savedList=[];
 function $(id){return document.getElementById(id)}
-function hexOf(v){return v.charAt(0)==="#"?v:HEX[v]}
-function nameOf(v){return v.charAt(0)==="#"?"Custom":v}
+function rgbOf(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)}).join(", ")}
+function hexOf(v){return v}
 function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function logoHTML(txt,s){
   var fg=hexOf(s.fg),bg=hexOf(s.bg),tr=hexOf(s.tr);
-  return '<div class="bar" style="background:'+tr+'"></div><div class="name" style="background:'+bg+'"><svg viewBox="0 0 296 50" preserveAspectRatio="xMidYMid meet"><text x="148" y="39" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="600" font-size="46" fill="'+fg+'" stroke="'+tr+'" stroke-width="4" stroke-linejoin="round" paint-order="stroke" '+(txt.length>9?'textLength="270" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(txt)+'</text></svg></div>';
+  return '<div class="bar" style="background:'+tr+'"></div><div class="name" style="background:'+bg+'"><svg viewBox="0 0 296 50" preserveAspectRatio="xMidYMid meet"><text x="148" y="36" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="600" font-size="30" fill="'+fg+'" stroke="'+tr+'" stroke-width="4" stroke-linejoin="round" paint-order="stroke" '+(txt.length>15?'textLength="270" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(txt)+'</text></svg></div>';
 }
+function label(v){return v.charAt(0)==="#"?v:v}
 function render(){
   var t=$("team").value||" ";
   K.forEach(function(k){
-    var v=state[k], custom=v.charAt(0)==="#";
-    $("sel-"+k).value=custom?"custom":v; $("pick-"+k).value=hexOf(v); $("hex-"+k).textContent=hexOf(v);
+    var v=state[k]; $("pick-"+k).value=v; $("hex-"+k).textContent=v.toUpperCase()+"  ·  RGB "+rgbOf(v);
   });
   Array.prototype.forEach.call($("targets").children,function(b){b.setAttribute("aria-pressed",b.dataset.k===target)});
-  Array.prototype.forEach.call($("grid").children,function(b){b.classList.toggle("on",b.dataset.n===state[target])});
+  Array.prototype.forEach.call($("grid").querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.n===state[target])});
   $("logo").innerHTML=logoHTML(t,state);
   var r=ratio(hexOf(state.fg),hexOf(state.bg));
   $("ratio").textContent=r.toFixed(1)+":1 "+(r>=4.5?"(clear)":r>=3?"(fair at large sizes)":"(hard to read)");
@@ -124,32 +125,26 @@ function render(){
 function renderSaved(){
   $("savedNote").style.display=savedList.length?"none":"block";
   $("saved").innerHTML=savedList.map(function(s,i){
-    return '<div><span class="mini">'+logoHTML($("team").value||" ",s)+'</span><span>'+esc(nameOf(s.fg))+' / '+esc(nameOf(s.bg))+' / '+esc(nameOf(s.tr))+'</span><button data-i="'+i+'">Load</button></div>';
+    return '<div><span class="mini">'+logoHTML($("team").value||" ",s)+'</span><span>'+esc(label(s.fg))+' / '+esc(label(s.bg))+' / '+esc(label(s.tr))+'</span><button data-i="'+i+'">Load</button></div>';
   }).join("");
 }
-var opts=PALETTE.map(function(p){return '<option value="'+esc(p[0])+'">'+esc(p[0])+'</option>'}).join("")+'<option value="custom">Custom</option>';
-K.forEach(function(k){
-  var sel=$("sel-"+k); sel.innerHTML=opts;
-  sel.addEventListener("change",function(){
-    if(sel.value==="custom"){$("pick-"+k).click();return}
-    state[k]=sel.value;render();
-  });
-  $("pick-"+k).addEventListener("input",function(e){state[k]=e.target.value;render()});
-});
+K.forEach(function(k){$("pick-"+k).addEventListener("input",function(e){state[k]=e.target.value;render()})});
 $("targets").innerHTML=K.map(function(k){return '<button data-k="'+k+'" aria-pressed="false">'+LABEL[k]+'</button>'}).join("");
 $("targets").addEventListener("click",function(e){var k=e.target.dataset.k;if(k){target=k;render()}});
-$("grid").innerHTML=PALETTE.map(function(p){return '<button data-n="'+esc(p[0])+'" title="'+esc(p[0])+'" aria-label="'+esc(p[0])+'" style="background:'+p[1]+'"></button>'}).join("");
+$("cols").innerHTML=STEPN.map(function(s){return '<span>'+s.replace("Tint ","T").replace("Shade ","S")+'</span>'}).join("");
+$("grid").innerHTML=WHEEL.map(function(w){
+  return '<div class="fam"><div class="fl">'+esc(w[0])+(w[1]?'<small>'+w[1]+'</small>':'')+'</div><div class="sws">'+w[2].map(function(h,i){
+    var nm=w[0]+(w[1]?" · "+STEPN[i]:" "+(i+1));
+    return '<button data-n="'+h+'" data-b="'+(i===4&&w[1]?1:0)+'" data-t="'+esc(nm+"  "+h)+'" title="'+esc(nm)+'" aria-label="'+esc(nm)+'" style="background:'+h+'"></button>';
+  }).join("")+'</div></div>';
+}).join("");
 $("grid").addEventListener("click",function(e){var n=e.target.dataset.n;if(n){state[target]=n;render()}});
-function showName(e){var n=e.target.dataset&&e.target.dataset.n;if(n)$("hovername").textContent=n+"  "+HEX[n]+(ALIAS[n].length?"  (same colour as "+ALIAS[n].join(", ")+")":"")}
+function showName(e){var t=e.target.dataset&&e.target.dataset.t;if(t)$("hovername").textContent=t}
 $("grid").addEventListener("mouseover",showName);$("grid").addEventListener("focusin",showName);
-$("filter").addEventListener("input",function(){
-  var q=$("filter").value.trim().toLowerCase();
-  Array.prototype.forEach.call($("grid").children,function(b){b.hidden=q&&b.dataset.n.toLowerCase().indexOf(q)<0});
-});
 $("team").addEventListener("input",function(){render();renderSaved()});
 $("shuffle").onclick=function(){
   for(var i=0;i<30;i++){
-    K.forEach(function(k){state[k]=PALETTE[Math.floor(Math.random()*PALETTE.length)][0]});
+    K.forEach(function(k){state[k]=ALLW[Math.floor(Math.random()*ALLW.length)]});
     if(state.fg!==state.bg&&state.tr!==state.bg&&ratio(hexOf(state.fg),hexOf(state.bg))>=3)break;
   }
   render();
